@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 0;
+}
+
+h1 {
+    color: white;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Styled page title for Haikyuu Gallery */
+.haikyuu-title {
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    position: relative;
+    display: inline-block;
+}
+
+.haikyuu-title::after {
+    content: "";
+    display: block;
+    width: 140px;
+    height: 6px;
+    margin: 10px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff8c00, #ffb300);
+    box-shadow: 0 6px 14px rgba(255, 140, 0, 0.45);
+}
+
+.character-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.character-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.character-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-bottom: 4px solid #667eea;
+}
+
+.character-info {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.character-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+}
+
+.character-detail {
+    margin: 8px 0;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.character-detail strong {
+    color: #667eea;
+}
+
+.character-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.character-link:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+#character-container {
+    margin-top: 20px;
+}
+
+.alert {
+    margin: 20px;
+}
+
+/* Custom popover styling for character descriptions */
+.char-popover.popover {
+    background: rgba(18, 22, 33, 0.95);
+    color: #e6e9ef;
+    border: 1px solid #2b3144;
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    max-width: 420px;
+}
+.char-popover .popover-arrow::before, 
+.char-popover .popover-arrow::after {
+    border-top-color: #2b3144;
+}
+.char-popover .popover-body {
+    padding: 16px 18px;
+}
+.char-pop-title {
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: #fff;
+}
+.char-pop-sub {
+    font-style: italic;
+    color: #ffb74d;
+    margin-top: 2px;
+}
+.char-pop-sep {
+    border: none;
+    height: 2px;
+    margin: 10px 0 12px;
+    background: linear-gradient(90deg, #ff8c00, #ffb300);
+}
+.char-pop-body {
+    line-height: 1.35;
+    color: #d7dbe6;
+}
+
+/* Header and Footer */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: rgba(18, 22, 33, 0.55);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.site-header .brand {
+    position: relative;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    background: linear-gradient(90deg, #ff8c00 0%, #ffd54f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-left: 32px; /* space for the icon */
+    display: inline-block;
+    transition: filter .2s ease;
+}
+.site-header .brand::before {
+    content: "🏐";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-55%);
+    font-size: 1.1rem;
+    filter: drop-shadow(0 2px 6px rgba(255, 165, 0, 0.6));
+}
+.site-header .brand::after {
+    content: "";
+    position: absolute;
+    left: 32px;
+    right: -6px;
+    bottom: -6px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff8c00, #ffb300);
+    box-shadow: 0 4px 10px rgba(255, 165, 0, 0.45);
+}
+.site-header .brand:hover { filter: brightness(1.05); }
+.site-header .nav-link {
+    color: #d7dbe6;
+    text-decoration: none;
+}
+.site-header .nav-link:hover {
+    color: #ffb74d;
+}
+
+.site-footer {
+    background: rgba(18, 22, 33, 0.6);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #d7dbe6;
+}
+.site-footer .footer-link {
+    color: #ffb74d;
+    text-decoration: none;
+}
+.site-footer .footer-link:hover {
+    text-decoration: underline;
+}
